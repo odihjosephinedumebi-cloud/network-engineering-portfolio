@@ -43,17 +43,19 @@ Screenshot:
 
 I performed three ping tests to investigate connectivity at different levels.
 
-**Test 1: Default Gateway**
+**Test 1: External IP Address**
 
 Command:
 
 ```cmd
-ping 172.20.10.1
+ping 8.8.8.8
 ```
-
 Result: Successful. Four packets were sent and received, with 0% packet loss.
 
-Explanation: This confirmed that my laptop could communicate with its default gateway.
+Explanation: This confirmed that my laptop could reach an external IP address over the network.
+Screenshot:
+
+![Ping Tests](images/ping-test-1.png)
 
 **Test 2: Loopback Address**
 
@@ -66,62 +68,30 @@ ping 127.0.0.1
 Result: Successful. Four packets were sent and received, with 0% packet loss.
 
 Explanation: This tested the local TCP/IP stack on my computer and confirmed that it was responding correctly.
+Screenshot:
 
-**Test 3: External IP Address**
+![Ping Tests](images/ping-test-2.png)
+
+
+**Test 3: Default Gateway**
 
 Command:
 
 ```cmd
-ping 8.8.8.8
+ping 172.20.10.1
 ```
 
 Result: Successful. Four packets were sent and received, with 0% packet loss.
 
-Explanation: This confirmed that my laptop could reach an external IP address over the network.
+Explanation: This confirmed that my laptop could communicate with its default gateway.
+
 
 Screenshot:
 
-![Ping Tests](images/ping-tests.png)
+![Ping Tests](images/ping-test-3.png)
 
-### C. IPv4 Subnetting
 
-I examined my laptop's IPv4 configuration using the subnet mask 255.255.255.240.
-
-**IP Configuration:**
-
-- IP Address: 172.20.10.3
-- Subnet Mask: 255.255.255.240
-- Prefix Length: /28
-
-**Block Size Calculation:**
-
-256 - 240 = 16
-
-**Subnet Details:**
-
-| Property | Address |
-|---|---|
-| Network Address | 172.20.10.0 |
-| Broadcast Address | 172.20.10.15 |
-| First Usable Address | 172.20.10.1 |
-| Last Usable Address | 172.20.10.14 |
-| Total Usable Hosts | 14 |
-
-**Default Gateway Verification**
-
-My default gateway was 172.20.10.1.
-
-Both my laptop's IP address (172.20.10.3) and the default gateway (172.20.10.1) belong to the 172.20.10.0/28 subnet.
-
-Therefore, they are in the same subnet and can communicate directly at Layer 2.
-
-The successful ping to 172.20.10.1 provided evidence of this connectivity.
-
-Screenshot:
-
-![Subnetting Calculations](images/subnetting.png)
-
-### D. Understanding MAC Addresses
+### C. Understanding MAC Addresses
 
 A MAC address is a Layer 2 address associated with a network interface.
 
@@ -165,25 +135,8 @@ All three ping tests returned four successful replies with 0% packet loss.
 
 The results confirmed that my laptop could communicate with its gateway, its local TCP/IP stack was responding, and an external IP address was reachable.
 
-## 5. What Went Wrong and How I Fixed It
 
-Initially, I assumed the subnet mask was /24 when interpreting network addresses.
-
-However, my actual subnet mask was 255.255.255.240, which corresponds to /28.
-
-This changed my understanding of the network boundaries, block size, broadcast address, and usable host range.
-
-I corrected the calculation by:
-
-1. Identifying the actual subnet mask using ipconfig /all.
-2. Determining the prefix length as /28.
-3. Calculating the block size (256 - 240 = 16).
-4. Identifying the correct network and broadcast addresses.
-5. Checking whether the default gateway belonged to the same subnet.
-
-This helped me understand why checking the actual subnet mask is important before determining whether two devices can communicate directly.
-
-## 6. What I Learned
+## 5. What I Learned
 
 Through this lab, I learned:
 
