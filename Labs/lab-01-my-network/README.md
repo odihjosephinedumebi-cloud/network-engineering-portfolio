@@ -140,7 +140,7 @@ The OUI lookup identified the registered manufacturer as Intel Corporate.
 **MAC Addresses and Router Hops**
 
 I learned that MAC addresses are used for communication within a local network.
-
+ 
 When a packet passes through a router:
 
 - The existing Layer 2 frame is removed.
