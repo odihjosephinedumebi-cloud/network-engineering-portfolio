@@ -90,7 +90,7 @@ Screenshot:
 
 ![Ping Tests](images/ping-test-3.png)
 
-## C. IPv4 Subnetting
+### C. IPv4 Subnetting
 
 I examined my laptop's IPv4 configuration using the subnet mask 255.255.255.240.
 
@@ -169,7 +169,7 @@ All three ping tests returned four successful replies with 0% packet loss.
 
 The results confirmed that my laptop could communicate with its gateway, its local TCP/IP stack was responding, and an external IP address was reachable.
 
-# 5. What Went Wrong and How I Fixed It
+## 5. What Went Wrong and How I Fixed It
 
 Initially, I assumed the subnet mask was /24 when interpreting network addresses.
 

@@ -30,6 +30,11 @@ The command queried the default DNS server configured on my computer. The DNS se
 
 This demonstrated how my computer uses its configured DNS server to translate a domain name into an IP address.
 
+Screenshot:
+
+![nslookup Test](images/-nslookup google.com.png)
+
+
 ### Test 2: DNS lookup using Google's public DNS server
 
 **Command:**
@@ -58,11 +63,11 @@ ping google.com
 
 **What I observed:**
 
-Google.com resolved to:
+Google.com resolved to `172.217.22.14`. All four ping requests received replies, with 0% packet loss.
 
-`142.250.129.113`
+Screenshot:
 
-All four ping requests received replies, with 0% packet loss.
+![Ping google.com](ping%20google.com.png)
 
 **What it means:**
 
@@ -79,11 +84,8 @@ ipconfig /displaydns
 
 Before flushing the cache, the output contained several DNS records, including google.com.
 
-One of the cached addresses was:
 
-`142.250.129.113`
-
-Other Google IP addresses were also present.
+Other  IP addresses were also present.
 
 **What it means:**
 
@@ -151,22 +153,8 @@ When I ran:
 nslookup google.com
 ```
 
-The command returned repeated timeout messages:
-
-**Output captured earlier:**
-
-```text
-Server: Unknown
-Address: 1.1.1.1
-
-DNS request timed out.
-timeout was 2 seconds.
-
-*** Request to UnKnown timed-out
-```
-
 The requests repeatedly timed out, meaning that my computer was not receiving DNS responses from the configured server within the expected time.
-
+DNS traffic to that server was probably blocked or dropped somewhere, but it remains unproven.
 To address this, I changed my DNS configuration from manual Cloudflare DNS to automatic DNS. My computer subsequently used the DNS server provided by my network, which was `172.20.10.1`.
 
 During the current lab, I did not experience the previous DNS timeout problem.
@@ -181,10 +169,10 @@ All four ping requests received replies, with 0% packet loss.
 
 I also successfully resolved and pinged `google.com`.
 
-**What I learned:**
+## 6. **What I learned:**
 
 - Changing my DNS configuration to automatic allowed my computer to use the DNS server provided by my network.
 - A successful ping to `1.1.1.1` confirms IP-level connectivity to Cloudflare, but does not independently confirm that its DNS service is responding.
 - DNS timeouts and general network connectivity problems are not necessarily the same thing.
-
+- nslookup bypasses the laptop's cache, but ping and browsers use it, and the cached google.com records had lifetimes counting down. 
 Although changing to automatic DNS resolved the issue I was experiencing, I did not establish the exact technical cause of the original Cloudflare DNS timeouts.
