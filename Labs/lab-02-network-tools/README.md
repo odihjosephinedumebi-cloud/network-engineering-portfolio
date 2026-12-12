@@ -30,7 +30,7 @@ The command queried the default DNS server configured on my computer. The DNS se
 
 This demonstrated how my computer uses its configured DNS server to translate a domain name into an IP address.
 
-[View nslookup screenshot](Images/nslookup-google.com.png)
+![View nslookup screenshot](Images/nslookup-google.com.png)
 
 
 ### Test 2: DNS lookup using Google's public DNS server
@@ -52,7 +52,7 @@ Different DNS servers can return different IP addresses for the same domain. Lar
 
 The message "Server: UnKnown" appeared because Windows could not identify a hostname for the DNS server through a reverse DNS lookup. It does not automatically mean the DNS server is faulty.
 
-[View nslookup screenshot](Images/nslookup-google.com-8.8.8.8.png)
+![View nslookup screenshot](Images/nslookup-google.com-8.8.8.8.png)
 
 ### Test 3: Checking DNS resolution with ping
 
@@ -69,7 +69,7 @@ Google.com resolved to `172.217.22.14`. All four ping requests received replies,
 **What it means:**
 
 My computer successfully translated google.com into an IP address and communicated with the destination.
-[View ping screenshot](Images/ping-google.com.png)
+![View ping screenshot](Images/ping-google.com.png)
 
 ### Test 4: Displaying the DNS resolver cache
 
@@ -86,7 +86,7 @@ Before flushing the cache, the output contained several DNS records, including g
 **What it means:**
 
 Windows stores recently resolved domain names and their IP addresses in its DNS resolver cache. This allows the computer to reuse previously obtained DNS information instead of always requesting a new lookup.
-[View ping screenshot](Images/dns-before.png)
+![View displaydns screenshot](Images/dns-before.png)
 
 ### Test 5: Flushing the DNS cache
 
@@ -100,7 +100,7 @@ ipconfig /flushdns
 Windows returned:
 
 `Successfully flushed the DNS Resolver Cache.`
-[View ping screenshot](Images/flushdns.png)
+![View flushdns screenshot](Images/flushdns.png)
 
 
 I then ran:
@@ -114,7 +114,7 @@ The previous google.com records were no longer present in the displayed cache.
 **What it means:**
 
 The command cleared the Windows DNS resolver cache. The remaining records were newly available or system-related records that appeared in the subsequent output.
-[View ping screenshot](Images/dns-after.png)
+![View displaydns screenshot](Images/dns-after.png)
 
 ## 4. Verification
 
@@ -152,7 +152,7 @@ When I ran:
 ```cmd
 nslookup google.com
 ```
-Server:  UnKnown
+```Server:  UnKnown
 Address:  1.1.1.1
 
 DNS request timed out.
@@ -164,6 +164,7 @@ DNS request timed out.
 DNS request timed out.
     timeout was 2 seconds.
 *** Request to UnKnown timed-out
+```
 
 The requests repeatedly timed out, meaning that my computer was not receiving DNS responses from the configured server within the expected time.
 DNS traffic to that server was probably blocked or dropped somewhere, but it remains unproven.
