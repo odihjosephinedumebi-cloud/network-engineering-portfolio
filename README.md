@@ -1,4 +1,3 @@
-
 # Network Engineering Portfolio
 
 ## About Me
@@ -17,18 +16,19 @@ I use this portfolio to document my learning journey, practical labs, troublesho
 ## Technical Skills
 
 - IPv4 addressing and subnetting
+- DNS and DHCP fundamentals
 - Network troubleshooting
 - Basic networking commands
 - IP configuration and connectivity testing
 - MAC addresses and network communication
+- Traceroute and network path analysis
 
 ## Practical Labs
 
 | Lab | Description | Status |
 |---|---|---|
-| Lab 01 | Understanding My Network | In Progress |
-| Lab 02 | IPv4 Addressing and Subnetting | Planned |
-| Lab 03 | DNS Troubleshooting | Planned |
+| [Lab 01](Labs/lab-01-my-network/README.md) | Understanding My Network | Completed |
+| [Lab 02](Labs/lab-02-network-tools/README.md) | DNS, DHCP and Traceroute Investigation | Completed |
 
 ## Tools
 
@@ -40,4 +40,4 @@ I use this portfolio to document my learning journey, practical labs, troublesho
 
 ## Portfolio Purpose
 
-This repository documents my progress towards becoming a Network Engineer through practical exercises, technical documentation, and continuous learning.
+This repository documents my progress towards becoming a Network Engineer through practical exercises, technical documentation, troubleshooting, and continuous learning.
